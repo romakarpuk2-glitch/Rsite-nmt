@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Інтерактивна підготовка до НМТ — Головне меню</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: url('photo_2025-10-21_08-27-33.jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    /* Стилі для кнопки "Про автора" та модального вікна */
+    .author-btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .author-btn:hover {
+      background-color: #357abd;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+      max-width: 380px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      font-family: "Segoe UI", sans-serif;
+      line-height: 1.6;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .author-photo {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .close-btn {
+      margin-top: 10px;
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .close-btn:hover {
+      background-color: #c0392b;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header class="header-card">
+      <h1>Інтерактивна підготовка до НМТ з української</h1>
+      <p class="subtitle">Теми: Фонетика • Орфографія • Правопис префіксів • Співвідношення звуків і букв</p>
+    </header>
+
+    <main class="center-card">
+      <nav class="menu-list" aria-label="Головне меню">
+        <a class="menu-item" href="tests.html">1. Тести та відео по темах</a>
+        <a class="menu-item" href="demo.html">2. Демонстраційний варіант НМТ (30 питань)</a>
+        <a class="menu-item" href="stats.html">3. Статистика та прогрес</a>
+        <button class="menu-item" onclick="localStorage.clear(); alert('Локальні дані очищені')">4. Очистити локальні дані</button>
+      </nav>
+
+      <!-- кнопка про автора -->
+      <button class="author-btn" onclick="openModal()">Про автора</button>
+
+      <section class="about">
+        <h2>Про проєкт</h2>
+        <p>Демо-сайт: тематичні тести та демо-варіант НМТ. Результати зберігаються в браузері (localStorage). Відео — твій контент, вбудований через YouTube.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>Версія: демо. Для офіційного перерахунку в бали потрібна таблиця конверсій ЗНО.</small>
+    </footer>
+  </div>
+
+  <!-- Модальне вікно -->
+  <div class="modal" id="authorModal">
+    <div class="modal-content">
+      <img src="photo_2025-10-14_08-35-15.jpg" alt="Фото автора" class="author-photo">
+      <h3>Автор</h3>
+      <p><strong>Спічак Софія</strong><br>
+      Учениця 10-БХ класу<br>
+      Рівненського ліцею «Елітар»</p>
+      <p><strong>Номер телефону:</strong><br>0972838354</p>
+      <p><strong>Електронна пошта:</strong><br><a href="mailto:spichaksony@gmail.com">spichaksony@gmail.com</a></p>
+      <p><strong>Цікавлюсь біологією та хімією.
+          Тому і обрала такий профіль навчання особливо цікавлять теми «генетика» та «органічна хімія»</strong><br>
+        <button class="close-btn" onclick="closeModal()">Закрити</button>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById('authorModal').style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('authorModal').style.display = 'none';
+    }
+    window.onclick = function(e) {
+      const modal = document.getElementById('authorModal');
+      if (e.target === modal) closeModal();
+    }
+  </script>
+</body>
+</html>
